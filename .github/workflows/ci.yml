@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: PulseWeb
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: PulseWeb
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: PulseWeb/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:query
+      - run: npm run test:chat
+      - run: node --test tests/worker-report-times.cjs
+
+  api:
+    name: PulseApiNet8
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: PulseApiNet8
+    services:
+      downtime-db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: downtime_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - '127.0.0.1:55439:5432'
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U downtime_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+      accounts-db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: account_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - '127.0.0.1:55440:5432'
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U account_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+      realtime-db:
+        image: postgres:16
+        env:
+          POSTGRES_USER: realtime_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - '127.0.0.1:55441:5432'
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U realtime_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build PulseApiNet7.sln --configuration Release
+      - name: Run backend test projects
+        run: |
+          status=0
+          for project in tests/*/*.csproj; do
+            dotnet test "$project" --configuration Release || status=1
+          done
+          exit "$status"
+
+  mobile:
+    name: PulseMobile
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: PulseMobile
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: PulseMobile/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:chats
+      - run: npm run test:realtime
+      - run: npm run test:checklists

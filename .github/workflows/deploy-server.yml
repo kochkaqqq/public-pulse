@@ -1,0 +1,141 @@
+name: Deploy PulseWeb or PulseApiNet8
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project to deploy to production
+        type: choice
+        options: [PulseWeb, PulseApiNet8]
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-${{ inputs.project }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: inputs.project == 'PulseWeb'
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: PulseWeb/package-lock.json
+      - name: Build PulseWeb
+        if: inputs.project == 'PulseWeb'
+        working-directory: PulseWeb
+        run: |
+          npm ci
+          npm run build
+          test -s dist/index.html
+          mv dist "$RUNNER_TEMP/pulse-payload"
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        if: inputs.project == 'PulseApiNet8'
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish PulseApiNet8
+        if: inputs.project == 'PulseApiNet8'
+        working-directory: PulseApiNet8
+        run: |
+          output="$RUNNER_TEMP/pulse-payload"
+          dotnet publish WebApi/WebApi.csproj \
+            --configuration Release \
+            --runtime linux-x64 \
+            --self-contained true \
+            -p:PublishTrimmed=false \
+            -p:PublishSingleFile=false \
+            --output "$output"
+
+          python3 - "$output" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          output = Path(sys.argv[1])
+          options = json.loads((output / 'WebApi.runtimeconfig.json').read_text())['runtimeOptions']
+          frameworks = {item['name']: item['version'] for item in options.get('includedFrameworks', [])}
+          for name in ('Microsoft.NETCore.App', 'Microsoft.AspNetCore.App'):
+              assert frameworks.get(name, '').startswith('8.'), f'Missing .NET 8 framework: {name}'
+          for name in ('WebApi', 'System.Drawing.Primitives.dll', 'System.Private.CoreLib.dll',
+                       'libhostfxr.so', 'libhostpolicy.so', 'libcoreclr.so'):
+              assert (output / name).is_file() and (output / name).stat().st_size > 0, f'Missing runtime file: {name}'
+          PY
+
+          # Keep production configuration and file storage on the server.
+          rm -f -- "$output"/appsettings*.json "$output"/conf.json \
+            "$output"/conf.example.json "$output"/firebase-credentials.json
+          rm -rf -- "$output"/AppReleases "$output"/Uploads
+      - name: Transfer build and restart service
+        env:
+          PROJECT: ${{ inputs.project }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT || '22' }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SERVER_KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        run: |
+          : "${SERVER_HOST:?Configure SERVER_HOST in the production environment}"
+          : "${SERVER_USER:?Configure SERVER_USER in the production environment}"
+          : "${SERVER_SSH_KEY:?Configure SERVER_SSH_KEY in the production environment}"
+          : "${SERVER_KNOWN_HOSTS:?Configure SERVER_KNOWN_HOSTS in the production environment}"
+
+          # The validated project name is the only value interpolated into the remote script.
+          case "$PROJECT" in
+            PulseWeb|PulseApiNet8) ;;
+            *) echo "Unexpected project" >&2; exit 1 ;;
+          esac
+
+          umask 077
+          ssh_dir=$(mktemp -d "$RUNNER_TEMP/pulse-ssh.XXXXXX")
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$SERVER_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$SERVER_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+
+          remote_script=$(cat <<'SH'
+          set -eu
+          staging=$(mktemp -d)
+          trap 'rm -rf -- "$staging"' EXIT
+          tar -xf - -C "$staging"
+          case "$project" in
+            PulseWeb)
+              test -s "$staging/index.html"
+              target=/var/www/pulse-web
+              ;;
+            PulseApiNet8)
+              test -x "$staging/WebApi"
+              target=/var/www/pulse-server-new
+              mkdir -p -- "$target/AppReleases" "$target/Uploads"
+              ;;
+          esac
+
+          test -d "$target"
+          rsync -a --delay-updates -- "$staging/" "$target/"
+          case "$project" in
+            PulseWeb) sudo -n systemctl reload nginx ;;
+            PulseApiNet8)
+              sudo -n systemctl restart myapp.service
+              systemctl is-active --quiet myapp.service
+              ;;
+          esac
+          SH
+          )
+          command="project=$PROJECT"$'\n'"$remote_script"
+          tar -C "$RUNNER_TEMP/pulse-payload" -cf - . |
+            ssh -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 \
+              -o StrictHostKeyChecking=yes -o GlobalKnownHostsFile=/dev/null \
+              -o "UserKnownHostsFile=$ssh_dir/known_hosts" -i "$ssh_dir/key" \
+              -p "$SERVER_PORT" -l "$SERVER_USER" -- "$SERVER_HOST" "$command"

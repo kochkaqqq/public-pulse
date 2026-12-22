@@ -1,0 +1,83 @@
+name: Build PulseMobile
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Build targets
+        type: choice
+        options: [all, apk, web]
+        default: all
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pulse-mobile-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    name: Android APK
+    if: github.ref == 'refs/heads/main' && (inputs.target == 'all' || inputs.target == 'apk')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: PulseMobile
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: PulseMobile/package-lock.json
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - name: Generate the Android project
+        run: npx --no-install expo prebuild --platform android --no-install
+      - name: Install Android SDK components
+        run: sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+      - name: Assemble release APK with Gradle
+        working-directory: PulseMobile/android
+        run: ./gradlew --no-daemon :app:assembleRelease
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: pulse-mobile-apk
+          path: PulseMobile/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+  web:
+    name: Web export
+    if: github.ref == 'refs/heads/main' && (inputs.target == 'all' || inputs.target == 'web')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: PulseMobile
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: PulseMobile/package-lock.json
+      - run: npm ci
+      - name: Export web build
+        env:
+          EXPO_PUBLIC_WEB_API_URL: ${{ vars.PULSE_MOBILE_WEB_API_URL }}
+        run: npm run build:web
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: pulse-mobile-web
+          path: PulseMobile/dist/
+          if-no-files-found: error
