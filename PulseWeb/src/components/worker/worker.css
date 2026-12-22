@@ -1,0 +1,30 @@
+.worker-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.worker-detail-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.worker-detail-right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 24px;
+}
+
+@media (max-width: 768px) {
+  .worker-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .worker-detail-right {
+    position: static;
+  }
+}

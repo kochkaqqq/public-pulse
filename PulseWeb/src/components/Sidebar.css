@@ -1,0 +1,424 @@
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: 0.2s;
+}
+
+/* ==========================================================================
+   Sidebar Base
+   ========================================================================== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 240px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.2s ease, transform 0.2s ease;
+  z-index: 1000;
+  overflow: hidden;
+  user-select: none;
+}
+
+.sidebar.collapsed {
+  width: 64px;
+}
+
+/* ==========================================================================
+   Sidebar Header
+   ========================================================================== */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  min-height: 56px;
+  box-sizing: border-box;
+}
+
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.collapse-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.collapse-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.sidebar.collapsed .sidebar-header {
+  padding: 14px 12px;
+  justify-content: center;
+}
+
+.sidebar.collapsed .logo-wrap {
+  display: none;
+}
+
+/* ==========================================================================
+   Navigation Items
+   ========================================================================== */
+.sidebar-nav {
+  flex: 1;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
+
+.nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.15s ease;
+}
+
+.sidebar.collapsed .nav-label {
+  opacity: 0;
+  width: 0;
+  display: none;
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.sidebar.collapsed .nav-item.active::before {
+  top: 8px;
+  bottom: 8px;
+}
+
+/* ==========================================================================
+   Group / Sub-navigation
+   ========================================================================== */
+.nav-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-group-toggle .nav-chevron {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar.collapsed .nav-chevron {
+  display: none;
+}
+
+.nav-sub {
+  display: flex;
+  flex-direction: column;
+  margin-left: 18px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+  gap: 2px;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+.nav-sub-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.825rem;
+  font-weight: 450;
+  cursor: pointer;
+  transition: all 0.12s ease;
+  white-space: nowrap;
+  text-align: left;
+  width: 100%;
+}
+
+.nav-sub-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  transition: background 0.12s ease;
+}
+
+.nav-sub-item:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.nav-sub-item:hover .nav-sub-dot {
+  background: var(--text-secondary);
+}
+
+.nav-sub-item.active {
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.nav-sub-item.active .nav-sub-dot {
+  background: var(--accent);
+}
+
+.sidebar.collapsed .nav-sub {
+  display: none;
+}
+
+/* ==========================================================================
+   Sidebar Footer
+   ========================================================================== */
+.sidebar-footer {
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.sidebar-footer-sep {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 3px 0;
+}
+
+.sidebar-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sidebar-add-btn:hover {
+  background: var(--hover);
+  border-color: var(--block-border, #cbd5e1);
+}
+
+.theme-toggle,
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+}
+
+.sidebar.collapsed .sidebar-add-btn,
+.sidebar.collapsed .theme-toggle,
+.sidebar.collapsed .logout-btn {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.sidebar.collapsed .sidebar-add-btn .nav-label,
+.sidebar.collapsed .theme-toggle .nav-label,
+.sidebar.collapsed .logout-btn .nav-label {
+  display: none;
+  opacity: 0;
+  width: 0;
+}
+
+/* ==========================================================================
+   Mobile Responsive
+   ========================================================================== */
+.overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    width: 260px;
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar.collapsed {
+    width: 260px;
+  }
+
+  .sidebar.collapsed .logo-wrap {
+    display: flex;
+  }
+
+  .sidebar.collapsed .nav-label,
+  .sidebar.collapsed .sidebar-add-btn .nav-label,
+  .sidebar.collapsed .theme-toggle .nav-label,
+  .sidebar.collapsed .logout-btn .nav-label {
+    display: inline;
+    opacity: 1;
+    width: auto;
+  }
+
+  .sidebar.collapsed .nav-item,
+  .sidebar.collapsed .sidebar-add-btn,
+  .sidebar.collapsed .theme-toggle,
+  .sidebar.collapsed .logout-btn {
+    justify-content: flex-start;
+    padding: 8px 10px;
+  }
+
+  .sidebar.collapsed .nav-chevron {
+    display: flex;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+  }
+}

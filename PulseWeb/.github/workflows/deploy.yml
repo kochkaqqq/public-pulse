@@ -1,0 +1,58 @@
+name: Deploy PulseWeb (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: 'Целевое окружение'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
+      deploy_note:
+        description: 'Комментарий к релизу'
+        required: false
+        default: 'Ручной запуск деплоя'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: 'package-lock.json'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Typecheck and Build
+        run: npm run build
+
+      - name: Deploy Frontend Files via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT || 22 }}
+          source: "./dist/*"
+          target: "/var/www/pulse-web"
+          strip_components: 1
+
+      - name: Reload Nginx
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT || 22 }}
+          script: |
+            sudo systemctl reload nginx

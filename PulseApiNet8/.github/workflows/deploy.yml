@@ -1,0 +1,100 @@
+name: Deploy PulseApiNet8 (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: 'Целевое окружение'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
+      deploy_note:
+        description: 'Комментарий к релизу'
+        required: false
+        default: 'Ручной запуск деплоя'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish WebApi for Linux
+        run: |
+          dotnet publish ./WebApi/WebApi.csproj \
+            -c Release \
+            -r linux-x64 \
+            --self-contained true \
+            -p:PublishTrimmed=false \
+            -p:PublishSingleFile=false \
+            -o ./publish_output
+
+      - name: Verify bundled .NET runtime
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          output = Path('publish_output')
+          options = json.loads((output / 'WebApi.runtimeconfig.json').read_text())['runtimeOptions']
+          frameworks = {item['name']: item['version'] for item in options.get('includedFrameworks', [])}
+          for name in ('Microsoft.NETCore.App', 'Microsoft.AspNetCore.App'):
+              assert frameworks.get(name, '').startswith('8.'), f'Missing bundled .NET 8 framework: {name}'
+          for name in ('System.Drawing.Primitives.dll', 'System.Private.CoreLib.dll',
+                       'libhostfxr.so', 'libhostpolicy.so', 'libcoreclr.so'):
+              assert (output / name).is_file() and (output / name).stat().st_size > 0, f'Missing runtime file: {name}'
+          print('Bundled .NET 8 runtime verified, including System.Drawing.Primitives.dll')
+          PY
+
+      - name: Remove local configs and protected paths from publish payload
+        run: |
+          rm -f ./publish_output/conf.json
+          rm -f ./publish_output/conf.example.json
+          rm -f ./publish_output/appsettings.json
+          rm -f ./publish_output/appsettings.Development.json
+          rm -f ./publish_output/appsettings.Production.json
+          rm -f ./publish_output/firebase-credentials.json
+          rm -rf ./publish_output/AppReleases
+          rm -rf ./publish_output/Uploads
+
+      - name: Ensure target directories exist on Server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT || 22 }}
+          script: |
+            mkdir -p /var/www/pulse-server-new/AppReleases
+            mkdir -p /var/www/pulse-server-new/Uploads
+
+      - name: Copy binaries via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT || 22 }}
+          source: "./publish_output/*"
+          target: "/var/www/pulse-server-new"
+          strip_components: 1
+
+      - name: Restart Backend Service
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT || 22 }}
+          script: |
+            sudo systemctl restart myapp.service
+            sudo systemctl status myapp.service --no-pager

@@ -1,0 +1,529 @@
+.manager-tasks-page {
+  padding: 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.mt-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.01em;
+}
+
+.mt-create-btn {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.mt-create-btn:hover {
+  opacity: 0.92;
+}
+
+.mt-create-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Tabs (Strictly Preserved - As per project requirements)
+   ========================================================================== */
+.mt-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0;
+}
+
+.mt-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: -2px;
+}
+
+.mt-tab-btn:hover {
+  color: var(--text);
+}
+
+.mt-tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.mt-tab-count {
+  background: var(--accent-bg, rgba(52, 152, 219, 0.15));
+  color: var(--accent);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.mt-tab-count.urgent {
+  background: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+}
+
+/* ==========================================================================
+   Filter Toolbar
+   ========================================================================== */
+.mt-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  align-items: center;
+}
+
+.mt-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mt-filter-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.mt-input, .mt-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mt-input:focus, .mt-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+/* ==========================================================================
+   Kanban Board Layout (Minimalist & Neutral)
+   ========================================================================== */
+.mt-kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+
+@media (max-width: 1080px) {
+  .mt-kanban-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mt-kanban-column {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  overflow: hidden;
+}
+
+.mt-kanban-column.drag-over {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.mt-kanban-column-header {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.mt-kanban-column-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.mt-column-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mt-column-dot.active {
+  background: var(--accent);
+}
+
+.mt-column-dot.overdue {
+  background: #ef4444;
+}
+
+.mt-column-dot.completed {
+  background: #10b981;
+}
+
+.mt-kanban-column-count {
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.mt-kanban-column-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 280px;
+}
+
+.mt-kanban-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  margin: auto 0;
+  text-align: center;
+  padding: 14px;
+}
+
+/* ==========================================================================
+   Task Card (Clean, Minimalist, Hover Actions)
+   ========================================================================== */
+.mt-task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  user-select: none;
+  cursor: grab;
+}
+
+.mt-task-card:hover {
+  border-color: var(--block-border, #cbd5e1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.mt-task-card:active {
+  cursor: grabbing;
+}
+
+.mt-task-card.dragging {
+  opacity: 0.35;
+  transform: scale(0.98);
+}
+
+.mt-task-card.completed {
+  opacity: 0.78;
+}
+
+.mt-task-card.completed .mt-task-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.mt-task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mt-task-check-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mt-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.mt-deadline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--hover);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.mt-deadline-badge.overdue {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.06);
+  color: #ef4444;
+}
+
+.mt-deadline-badge.warning {
+  border-color: rgba(245, 158, 11, 0.3);
+  background: rgba(245, 158, 11, 0.06);
+  color: #d97706;
+}
+
+.mt-deadline-badge.completed {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.06);
+  color: #10b981;
+}
+
+.mt-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.mt-task-card:hover .mt-task-actions,
+.mt-task-card:focus-within .mt-task-actions {
+  opacity: 1;
+}
+
+.mt-action-btn {
+  padding: 4px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.mt-action-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.mt-action-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.mt-task-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mt-task-text {
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.mt-task-desired {
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.mt-task-desired strong {
+  color: var(--text);
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.mt-task-footer {
+  flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 2px;
+}
+
+.mt-task-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mt-meta-names {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.mt-meta-arrow {
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+.mt-meta-date {
+  color: var(--text-secondary);
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   Empty States & Skeleton Loaders
+   ========================================================================== */
+.mt-placeholder-box {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 48px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.mt-placeholder-icon {
+  color: var(--text-secondary);
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+.mt-placeholder-box h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mt-placeholder-box p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+/* Skeletons */
+.mt-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1080px) {
+  .mt-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mt-skeleton-column {
+  background: var(--hover);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 360px;
+}
+
+.mt-skeleton-header {
+  height: 24px;
+  background: var(--border);
+  border-radius: 4px;
+  margin-bottom: 8px;
+  opacity: 0.6;
+  animation: mt-pulse 1.5s infinite ease-in-out;
+}
+
+.mt-skeleton-card {
+  height: 90px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  animation: mt-pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes mt-pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.5; }
+}

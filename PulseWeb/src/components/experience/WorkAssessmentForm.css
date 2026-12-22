@@ -1,0 +1,73 @@
+.work-assessment {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.work-assessment h3,
+.work-assessment-report-title {
+  margin: 0 0 .75rem;
+  font-size: 1rem;
+}
+
+.work-assessment p {
+  margin: 0 0 .75rem;
+  color: var(--text-secondary);
+}
+
+.work-assessment fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.work-assessment legend {
+  padding: 0;
+  margin-bottom: .25rem;
+  font-size: .875rem;
+  color: var(--text-secondary);
+}
+
+.work-assessment input {
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.work-assessment label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.25rem;
+  overflow-wrap: anywhere;
+}
+
+.work-assessment-outcome,
+.work-assessment-workers,
+.work-assessment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+
+.work-assessment .work-assessment-reasons,
+.work-assessment-actions {
+  margin-top: .75rem;
+}
+
+.work-assessment-reason-detail {
+  margin: 0 0 .5rem .45rem;
+  padding-left: .9rem;
+  border-left: 1px solid var(--border);
+}
+
+.work-assessment label.work-assessment-other {
+  display: grid;
+  margin-bottom: .5rem;
+}
+
+.work-assessment .work-assessment-error {
+  color: var(--danger, #e11d48);
+  margin-top: .75rem;
+}

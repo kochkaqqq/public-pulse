@@ -1,0 +1,9 @@
+.entity-link {
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.entity-link:hover {
+  text-decoration: underline;
+}

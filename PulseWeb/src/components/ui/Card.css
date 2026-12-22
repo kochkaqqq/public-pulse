@@ -1,0 +1,39 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 0;
+}
+
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.card-body {
+  padding: 20px 24px 24px;
+}
+
+.card-body:only-child {
+  padding: 24px;
+}
+
+.card-no-pad .card-body {
+  padding: 0;
+}
+
+.card-no-pad {
+  overflow: hidden;
+}
+
+.card-no-pad .card-header {
+  padding: 20px 24px;
+}
+

@@ -1,0 +1,41 @@
+{
+  "ConnectionStrings": {
+    "WebApiDatabase": "User ID=postgres;Host=localhost;Port=5432;Database=pulse;Include Error Detail=true"
+  },
+  "Firebase": {
+    "CredentialsFilePath": "firebase-credentials.json"
+  },
+  "Http": {
+    "HttpsRedirect": false
+  },
+  "Jwt": {
+    "Secret": "your-jwt-secret-key",
+    "Issuer": "PulseApi",
+    "Audience": "PulseClient",
+    "AccessExpireMinutes": "15",
+    "RefreshExpireDays": "7"
+  },
+  "S3Settings": {
+    "StorageURL": "https://s3.example.com",
+    "AccessKey": "your_access_key",
+    "AccessSecret": "your_access_secret",
+    "BucketName": "your_bucket_name"
+  },
+  "EmailSettings": {
+    "SmtpHost": "smtp.example.com",
+    "SmtpPort": 465,
+    "UseSsl": true,
+    "SenderEmail": "noreply@example.com",
+    "SenderName": "Pulse",
+    "UserName": "noreply@example.com",
+    "Password": "your_smtp_password"
+  },
+  "AppUpdate": {
+    "LatestVersion": "1.0.1",
+    "VersionCode": 2,
+    "MinSupportedVersion": "1.0.1",
+    "ReleaseNotes": "Release notes",
+    "ApkFileName": "Pulse-v1.0.1.apk",
+    "ApkStoragePath": "AppReleases"
+  }
+}

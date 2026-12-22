@@ -1,0 +1,45 @@
+.accounts-page { padding: 24px 28px; max-width: 1600px; margin: 0 auto; }
+.accounts-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.accounts-heading h1 { font-size: 1.35rem; font-weight: 600; line-height: 1.4; }
+.accounts-toolbar { display: flex; align-items: end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.accounts-toolbar label { display: grid; gap: 7px; min-width: 160px; }
+.accounts-toolbar .accounts-search { flex: 1; min-width: 220px; max-width: 480px; }
+.accounts-label { font-size: .8rem; color: var(--text-secondary); }
+.accounts-search .search-input { width: 100%; }
+.accounts-list { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.accounts-list .table-wrapper { border: 0; border-radius: 0; }
+.accounts-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: .85rem; }
+.accounts-pagination > div { display: flex; align-items: center; gap: 8px; }
+.accounts-name { background: none; border: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; padding: 8px 0; font-weight: 500; }
+.accounts-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.accounts-name:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.accounts-description { display: block; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); }
+.accounts-status { color: var(--text-secondary); font-size: .85rem; white-space: nowrap; }
+.accounts-empty { display: grid; justify-items: center; gap: 12px; padding: 32px; color: var(--text-secondary); }
+.account-dialog { display: grid; gap: 20px; }
+.modal-content:has(.account-dialog) { max-width: 760px; max-height: calc(100dvh - 64px); display: flex; flex-direction: column; }
+.modal-content:has(.account-dialog) > .modal-body { overflow-y: auto; }
+.account-caption, .account-note { color: var(--text-secondary); font-size: .85rem; line-height: 1.6; }
+.account-note { padding: 10px 12px; border-left: 2px solid var(--border); }
+.account-form { display: grid; gap: 16px; }
+.account-form label, .account-key { display: grid; gap: 6px; font-size: .85rem; color: var(--text-secondary); }
+.account-form input, .account-form textarea, .account-key input { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; line-height: 1.5; }
+.account-form textarea { resize: vertical; }
+.account-form input:read-only, .account-form textarea:read-only { background: var(--bg); }
+.account-form input:focus-visible, .account-form textarea:focus-visible, .account-key input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.account-fields-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.account-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.account-actions-start { justify-content: flex-start; }
+.account-section { border-top: 1px solid var(--border); padding-top: 18px; display: grid; gap: 12px; }
+.account-section h3 { font-size: .95rem; font-weight: 600; }
+.account-footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); padding-top: 16px; }
+.account-error { color: var(--text); border-left: 3px solid var(--text-secondary); padding: 10px 12px; background: var(--bg); font-size: .9rem; }
+@media (max-width: 640px) {
+  .accounts-page { padding: 16px 12px; }
+  .accounts-heading { align-items: flex-start; flex-direction: column; margin-bottom: 20px; }
+  .accounts-toolbar { gap: 12px; }
+  .accounts-toolbar label { flex: 1; min-width: 130px; }
+  .accounts-toolbar .accounts-search { flex-basis: 100%; max-width: none; }
+  .accounts-pagination { flex-wrap: wrap; padding: 10px; }
+  .account-fields-row { grid-template-columns: 1fr; }
+}

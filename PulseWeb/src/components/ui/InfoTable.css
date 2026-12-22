@@ -1,0 +1,31 @@
+.info-table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-table-row {
+  display: table-row;
+}
+
+.info-table-label,
+.info-table-value {
+  display: table-cell;
+  border: 1px solid var(--border);
+  padding: 2px 12px;
+  vertical-align: middle;
+}
+
+.info-table-label {
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  width: 200px;
+  white-space: nowrap;
+}
+
+.info-table-value {
+  font-size: 0.9rem;
+  color: var(--text);
+}

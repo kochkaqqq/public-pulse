@@ -1,0 +1,180 @@
+.tab-bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 38px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  user-select: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.tab-bar-scroll {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  flex: 1;
+}
+
+.tab-bar-scroll::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.tab-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+  position: relative;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+
+.tab-item:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.tab-item.active {
+  color: var(--text);
+  background: var(--surface);
+  font-weight: 600;
+  border-color: var(--border);
+  box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.tab-item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+
+.tab-title {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.12s, background-color 0.12s, color 0.12s;
+}
+
+.tab-item:hover .tab-close-btn,
+.tab-item.active .tab-close-btn {
+  opacity: 0.8;
+}
+
+.tab-close-btn:hover {
+  opacity: 1 !important;
+  background: var(--hover);
+  color: var(--text);
+}
+
+.tab-bar-actions {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.tab-bar-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.tab-bar-action-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Context menu */
+.tab-context-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 140px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tab-context-menu-item {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.tab-context-menu-item:hover {
+  background: var(--hover);
+}
+
+.tab-context-menu-item.danger {
+  color: #ef4444;
+}
+
+.tab-context-menu-item.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.tab-context-menu-divider {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}

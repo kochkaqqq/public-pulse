@@ -1,0 +1,121 @@
+.developer-tickets-page {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 24px 28px;
+}
+
+.developer-tickets-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.developer-tickets-heading h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.developer-tickets-search {
+  width: min(100%, 480px);
+  margin-bottom: 20px;
+}
+
+.developer-tickets-group {
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.developer-tickets-group summary {
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.developer-tickets-count {
+  margin-left: 5px;
+  font-weight: 400;
+}
+
+.developer-tickets-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.developer-tickets-group li,
+.developer-tickets-group > p {
+  border-top: 1px solid var(--border);
+}
+
+.developer-tickets-group > p {
+  margin: 0;
+  padding: 12px 16px;
+}
+
+.developer-tickets-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.developer-tickets-row:hover { background: var(--hover); }
+.developer-tickets-row:focus-visible,
+.developer-tickets-group summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.developer-tickets-count,
+.developer-tickets-priority,
+.developer-tickets-group > p,
+.developer-ticket-status {
+  color: var(--text-secondary);
+  font-size: .85rem;
+}
+
+.developer-tickets-priority { white-space: nowrap; }
+.developer-ticket-status strong { margin-left: 6px; color: var(--text); }
+.developer-ticket-form { display: grid; gap: 14px; }
+.developer-ticket-form label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: .85rem;
+}
+
+.developer-ticket-form input,
+.developer-ticket-form select { width: 100%; }
+
+.developer-ticket-form textarea:read-only,
+.developer-ticket-form input:read-only { background: var(--bg); }
+
+.developer-ticket-actions,
+.developer-tickets-feedback {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.developer-ticket-actions { justify-content: flex-end; }
+.developer-ticket-error { color: var(--text); }
+
+@media (max-width: 640px) {
+  .developer-tickets-page { padding: 16px 12px; }
+}

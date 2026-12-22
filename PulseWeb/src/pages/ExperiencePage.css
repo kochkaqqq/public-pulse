@@ -1,0 +1,158 @@
+@import './ClientPage.css';
+
+.experience-page-list {
+  max-width: none !important;
+}
+
+.experience-page-list .clients-table-area {
+  flex: 1;
+}
+
+.filter-select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.filter-date-input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.filter-date-input:focus {
+  border-color: var(--accent);
+}
+
+.experience-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header + .experience-layout {
+  margin-top: 24px;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 4px 0;
+  margin-right: 16px;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.experience-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.experience-right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 24px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.reschedule-popover {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  margin-top: 4px;
+  background: var(--surface);
+  border: 1px solid var(--block-border, var(--border));
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.reschedule-popover .rdp {
+  --rdp-cell-size: 36px;
+}
+
+.reschedule-popover .rdp-month {
+  border: none;
+  border-radius: 0;
+}
+
+.custom-notif-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.custom-notif-radio input {
+  accent-color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .experience-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-right {
+    position: static;
+  }
+}
+
+.active-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  margin-left: 8px;
+}
+
+.active-filter-clear {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+  opacity: 0.7;
+}
+
+.active-filter-clear:hover {
+  opacity: 1;
+}

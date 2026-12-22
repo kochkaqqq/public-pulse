@@ -1,0 +1,58 @@
+## Build and output directories
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+publish/
+publish-linux/
+**/publish-linux/
+artifacts/
+
+## Secrets and sensitive configuration
+conf.json
+**/conf.json
+appsettings.Production.json
+**/appsettings.Production.json
+appsettings.local.json
+**/appsettings.local.json
+appsettings.*.local.json
+firebase-credentials.json
+**/firebase-credentials.json
+*.pfx
+*.key
+
+## Temporary, logs, and user files
+[Ll]og/
+[Ll]ogs/
+Uploads/
+**/Uploads/
+AppReleases/
+**/AppReleases/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+*.local.*
+*.userprefs
+
+## Backups and dumps
+*.bak
+*.tmp
+*.temp
+*.sql
+*.sql.gz
+
+## NuGet
+*.nupkg
+.nuget/
+packages/
+
+## OS
+.DS_Store
+Thumbs.db
+# Local documentation
+/docs/

@@ -1,0 +1,26 @@
+.ui-textarea {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+  box-sizing: border-box;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.ui-textarea:hover {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.ui-textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
